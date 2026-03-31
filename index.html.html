@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Briefing — Empresa Parceira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gf-purple: #673ab7;
+    --gf-purple-light: #ede7f6;
+    --gf-purple-dark: #4527a0;
+    --gf-header-bg: #7248c1;
+    --gf-border: #e0e0e0;
+    --gf-bg: #f0ebf8;
+    --gf-card: #ffffff;
+    --gf-text: #202124;
+    --gf-muted: #5f6368;
+    --gf-input-border: #dadce0;
+    --gf-input-focus: #673ab7;
+    --gf-required: #d93025;
+    --gf-block-1: #1565c0;
+    --gf-block-2: #2e7d32;
+    --gf-block-3: #e65100;
+    --gf-block-4: #ad1457;
+    --gf-block-5: #4527a0;
+    --gf-block-6: #00695c;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.1);
+    --shadow-hover: 0 2px 8px rgba(0,0,0,.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--gf-bg);
+    color: var(--gf-text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* TOP ACCENT BAR */
+  .top-bar {
+    height: 10px;
+    background: linear-gradient(90deg, var(--gf-purple-dark), var(--gf-header-bg), #9c6fdc);
+  }
+
+  .form-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  /* HEADER CARD */
+  .header-card {
+    background: var(--gf-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 16px;
+    border-top: 10px solid var(--gf-header-bg);
+  }
+
+  .header-content {
+    padding: 24px 24px 20px;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .header-logo svg { flex-shrink: 0; }
+
+  .header-subtitle {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--gf-header-bg);
+    margin-bottom: 6px;
+  }
+
+  .header-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gf-text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .header-desc {
+    font-size: 14px;
+    color: var(--gf-muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--gf-border);
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+
+  .required-note {
+    font-size: 13px;
+    color: var(--gf-muted);
+    margin-top: 10px;
+  }
+  .required-note span { color: var(--gf-required); }
+
+  /* IDENT CARD */
+  .ident-card {
+    background: var(--gf-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border-left: 4px solid var(--gf-purple);
+  }
+
+  .ident-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--gf-purple);
+    margin-bottom: 16px;
+  }
+
+  .ident-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ident-field { display: flex; flex-direction: column; gap: 6px; }
+  .ident-field.full { grid-column: 1 / -1; }
+
+  .ident-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gf-text);
+  }
+
+  .ident-field input[type="text"],
+  .ident-field input[type="date"] {
+    border: none;
+    border-bottom: 1px solid var(--gf-input-border);
+    padding: 6px 0;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    color: var(--gf-text);
+    background: transparent;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .ident-field input:focus { border-bottom: 2px solid var(--gf-input-focus); }
+
+  .auth-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 4px;
+  }
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .radio-option input[type="radio"] {
+    accent-color: var(--gf-purple);
+    width: 16px; height: 16px;
+  }
+
+  /* SECTION BLOCK */
+  .section-block {
+    margin-bottom: 16px;
+  }
+
+  .block-header {
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 16px 24px 14px;
+    color: white;
+    box-shadow: var(--shadow);
+  }
+
+  .block-header h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .block-header p {
+    font-size: 12px;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .block-header .block-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--gf-card);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--gf-border);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .question-card:last-child {
+    border-bottom: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .question-card:hover { box-shadow: var(--shadow-hover); }
+
+  .question-header {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    background: var(--block-color, var(--gf-purple));
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gf-text);
+    line-height: 1.5;
+  }
+
+  .q-hint {
+    font-size: 12px;
+    color: var(--gf-muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .required-star {
+    color: var(--gf-required);
+    margin-left: 2px;
+  }
+
+  textarea {
+    width: 100%;
+    border: 1px solid var(--gf-input-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    color: var(--gf-text);
+    resize: vertical;
+    min-height: 72px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+    line-height: 1.5;
+  }
+  textarea:focus {
+    border-color: var(--gf-input-focus);
+    box-shadow: 0 0 0 2px rgba(103,58,183,0.15);
+    background: white;
+  }
+  textarea::placeholder { color: #bdc1c6; }
+
+  /* YES/NO RADIO */
+  .yesno-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .yn-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border: 1px solid var(--gf-input-border);
+    border-radius: 20px;
+    transition: all 0.15s;
+  }
+  .yn-option:hover { border-color: var(--gf-purple); background: var(--gf-purple-light); }
+  .yn-option input[type="radio"] { accent-color: var(--gf-purple); }
+
+  /* SUBMIT */
+  .submit-card {
+    background: var(--gf-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+
+  .submit-btn {
+    background: var(--gf-header-bg);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 28px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .submit-btn:hover { background: var(--gf-purple-dark); box-shadow: var(--shadow-hover); }
+
+  .clear-btn {
+    background: none;
+    border: none;
+    color: var(--gf-purple);
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    background: var(--gf-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 48px 32px;
+    text-align: center;
+    margin-top: 16px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    width: 56px; height: 56px;
+    background: #e8f5e9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .success-screen h2 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .success-screen p { font-size: 14px; color: var(--gf-muted); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 0 0;
+    font-size: 12px;
+    color: var(--gf-muted);
+    line-height: 1.6;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: var(--gf-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 12px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-label { font-size: 12px; color: var(--gf-muted); white-space: nowrap; }
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--gf-border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gf-header-bg);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  @media (max-width: 480px) {
+    .ident-grid { grid-template-columns: 1fr; }
+    .submit-card { flex-direction: column-reverse; align-items: flex-start; }
+    .header-title { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="form-container">
+
+  <!-- HEADER -->
+  <div class="header-card">
+    <div class="header-content">
+      <div class="header-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="8" fill="#7248c1"/>
+          <path d="M10 26V13l8-5 8 5v13H22v-7h-4v7H10z" fill="white" opacity="0.9"/>
+          <rect x="15" y="19" width="6" height="7" rx="1" fill="#7248c1" opacity="0.5"/>
+          <circle cx="18" cy="13" r="2" fill="white"/>
+        </svg>
+        <div>
+          <div class="header-subtitle">UNISAL Americana · Campus Maria Auxiliadora</div>
+          <div style="font-size:12px;color:#9e9e9e;">Comunicação Social — 3º Semestre · 2026</div>
+        </div>
+      </div>
+      <div class="header-title">Formulário de Briefing<br>Empresa Parceira</div>
+      <div class="header-desc">
+        Este formulário faz parte do <strong>Projeto Integrador 2026</strong> — Campanha Publicitária Sustentável Multimídia. As informações coletadas serão usadas exclusivamente para fins acadêmicos na elaboração de uma campanha que promova práticas de sustentabilidade e consumo consciente.
+        <div class="required-note">Campos marcados com <span>*</span> são obrigatórios.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <span class="progress-label" id="prog-label">0 de 28 respondidas</span>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+  </div>
+
+  <form id="mainForm" novalidate>
+
+    <!-- IDENTIFICAÇÃO -->
+    <div class="ident-card">
+      <div class="ident-title">📋 Identificação</div>
+      <div class="ident-grid">
+        <div class="ident-field full">
+          <label for="empresa">Nome da Empresa <span style="color:var(--gf-required)">*</span></label>
+          <input type="text" id="empresa" name="empresa" placeholder="Razão social ou nome fantasia" required>
+        </div>
+        <div class="ident-field">
+          <label for="responsavel">Nome do Responsável</label>
+          <input type="text" id="responsavel" name="responsavel" placeholder="Nome completo">
+        </div>
+        <div class="ident-field">
+          <label for="cargo">Cargo / Função</label>
+          <input type="text" id="cargo" name="cargo" placeholder="Ex: Sócio, Gerente de Marketing">
+        </div>
+        <div class="ident-field">
+          <label for="dataResp">Data de Resposta</label>
+          <input type="date" id="dataResp" name="dataResp">
+        </div>
+        <div class="ident-field full">
+          <label>Autoriza o uso do nome e materiais da empresa no trabalho acadêmico? <span style="color:var(--gf-required)">*</span></label>
+          <div class="auth-row">
+            <label class="radio-option"><input type="radio" name="autorizacao" value="sim" required> Sim, autorizo</label>
+            <label class="radio-option"><input type="radio" name="autorizacao" value="nao"> Não autorizo</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 1 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-1);">
+        <h2><span class="block-num">1</span>Identidade e Histórico da Marca</h2>
+        <p>Nos conte a história e o posicionamento da empresa no mercado.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">1</div>
+          <div>
+            <div class="q-text">Quando e como a empresa foi fundada? Qual é a história por trás dela? <span class="required-star">*</span></div>
+            <div class="q-hint">Conte brevemente a origem, motivação dos fundadores e principais marcos.</div>
+          </div>
+        </div>
+        <textarea name="q1" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">2</div>
+          <div>
+            <div class="q-text">Qual é a missão, visão e os valores oficiais da marca? <span class="required-star">*</span></div>
+            <div class="q-hint">Se houver documento formal, pode transcrever aqui.</div>
+          </div>
+        </div>
+        <textarea name="q2" placeholder="Missão: ...\nVisão: ...\nValores: ..." rows="4"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">3</div>
+          <div>
+            <div class="q-text">Como vocês descrevem o posicionamento da empresa no mercado hoje? <span class="required-star">*</span></div>
+            <div class="q-hint">Como a empresa quer ser reconhecida pelo público e pela concorrência?</div>
+          </div>
+        </div>
+        <textarea name="q3" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">4</div>
+          <div>
+            <div class="q-text">Quais são os principais produtos ou serviços oferecidos?</div>
+          </div>
+        </div>
+        <textarea name="q4" placeholder="Liste os principais produtos/serviços e descreva brevemente cada um." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">5</div>
+          <div>
+            <div class="q-text">Quem são os principais concorrentes diretos?</div>
+          </div>
+        </div>
+        <textarea name="q5" placeholder="Nome das empresas concorrentes e o que as diferencia de vocês." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-1)">6</div>
+          <div>
+            <div class="q-text">Qual é o diferencial competitivo da empresa em relação à concorrência? <span class="required-star">*</span></div>
+            <div class="q-hint">O que faz com que seus clientes escolham vocês e não os concorrentes?</div>
+          </div>
+        </div>
+        <textarea name="q6" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-2);">
+        <h2><span class="block-num">2</span>Sustentabilidade e ESG</h2>
+        <p>Pilares Ambiental, Social e Econômico — base da campanha sustentável.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-2)">7</div>
+          <div>
+            <div class="q-text">A empresa já desenvolve alguma ação ou prática relacionada à sustentabilidade? Se sim, quais? <span class="required-star">*</span></div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q7_yn" value="sim"> ✅ Sim</label>
+          <label class="yn-option"><input type="radio" name="q7_yn" value="nao"> ❌ Ainda não</label>
+          <label class="yn-option"><input type="radio" name="q7_yn" value="parcial"> 🔄 Em desenvolvimento</label>
+        </div>
+        <textarea name="q7" placeholder="Descreva as práticas existentes ou planos futuros..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-2)">8</div>
+          <div>
+            <div class="q-text">Existe algum compromisso ambiental formalizado?</div>
+            <div class="q-hint">Ex: redução de resíduos, energia renovável, embalagens sustentáveis, certificações.</div>
+          </div>
+        </div>
+        <textarea name="q8" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-2)">9</div>
+          <div>
+            <div class="q-text">A empresa realiza ações sociais voltadas à comunidade ou a causas sociais?</div>
+          </div>
+        </div>
+        <textarea name="q9" placeholder="Ex: apoio a ONGs, programas internos de inclusão, doações, parcerias sociais..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-2)">10</div>
+          <div>
+            <div class="q-text">Como a empresa enxerga a sustentabilidade em relação ao seu setor de atuação? <span class="required-star">*</span></div>
+          </div>
+        </div>
+        <textarea name="q10" placeholder="É um diferencial? Uma exigência do mercado? Uma responsabilidade? Explique." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-2)">11</div>
+          <div>
+            <div class="q-text">Há alguma causa ou propósito social que a marca gostaria de comunicar melhor ao público? <span class="required-star">*</span></div>
+            <div class="q-hint">Esta resposta será a base do conceito sustentável da campanha.</div>
+          </div>
+        </div>
+        <textarea name="q11" placeholder="Qual transformação social a marca quer promover?" rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-3);">
+        <h2><span class="block-num">3</span>Público-Alvo e Comportamento do Consumidor</h2>
+        <p>Informações para construção da persona e mapeamento da jornada de compra.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-3)">12</div>
+          <div>
+            <div class="q-text">Como vocês descrevem o cliente ideal da empresa? <span class="required-star">*</span></div>
+            <div class="q-hint">Faixa etária, gênero, renda, localização, estilo de vida, interesses.</div>
+          </div>
+        </div>
+        <textarea name="q12" placeholder="Descreva o perfil do cliente ideal..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-3)">13</div>
+          <div>
+            <div class="q-text">Como o cliente geralmente descobre a marca?</div>
+            <div class="q-hint">Indicação, redes sociais, busca online, ponto de venda, eventos...</div>
+          </div>
+        </div>
+        <textarea name="q13" placeholder="Principais canais de descoberta..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-3)">14</div>
+          <div>
+            <div class="q-text">Quais são as principais razões que levam o cliente a escolher (ou não escolher) a empresa? <span class="required-star">*</span></div>
+          </div>
+        </div>
+        <textarea name="q14" placeholder="Fatores de decisão de compra e possíveis objeções..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-3)">15</div>
+          <div>
+            <div class="q-text">Já identificaram alguma barreira ou resistência por parte do público para consumir o produto/serviço?</div>
+          </div>
+        </div>
+        <textarea name="q15" placeholder="Ex: preço, desconhecimento da marca, dúvidas sobre qualidade..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-3)">16</div>
+          <div>
+            <div class="q-text">O cliente retorna? O que fideliza ele?</div>
+          </div>
+        </div>
+        <textarea name="q16" placeholder="Taxa de recompra, programas de fidelidade, atendimento pós-venda..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 4 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-4);">
+        <h2><span class="block-num">4</span>Comunicação e Marketing Atuais</h2>
+        <p>Canais, tom de voz e estratégias usadas hoje pela marca.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-4)">17</div>
+          <div>
+            <div class="q-text">Quais canais de comunicação a empresa utiliza hoje? <span class="required-star">*</span></div>
+            <div class="q-hint">Instagram, TikTok, Facebook, LinkedIn, rádio, outdoor, e-mail, WhatsApp...</div>
+          </div>
+        </div>
+        <textarea name="q17" placeholder="Liste os canais e informe quais são os mais ativos..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-4)">18</div>
+          <div>
+            <div class="q-text">Como definiria o tom de voz da marca? <span class="required-star">*</span></div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px; flex-wrap:wrap">
+          <label class="yn-option"><input type="radio" name="q18_tom" value="serio"> 🎩 Sério/Formal</label>
+          <label class="yn-option"><input type="radio" name="q18_tom" value="jovem"> 🎉 Jovem/Descontraído</label>
+          <label class="yn-option"><input type="radio" name="q18_tom" value="emocional"> 💚 Emocional/Inspirador</label>
+          <label class="yn-option"><input type="radio" name="q18_tom" value="informativo"> 📚 Informativo/Técnico</label>
+          <label class="yn-option"><input type="radio" name="q18_tom" value="outro"> ✏️ Outro</label>
+        </div>
+        <textarea name="q18" placeholder="Descreva com mais detalhes o tom de voz desejado..." rows="2"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-4)">19</div>
+          <div>
+            <div class="q-text">Já realizou alguma campanha publicitária? Qual foi a que mais gerou resultado?</div>
+          </div>
+        </div>
+        <textarea name="q19" placeholder="Descreva a campanha, o objetivo e os resultados obtidos..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-4)">20</div>
+          <div>
+            <div class="q-text">A empresa tem alguma estratégia de engajamento com o público?</div>
+            <div class="q-hint">Promoções, sorteios, conteúdo educativo, lives, eventos...</div>
+          </div>
+        </div>
+        <textarea name="q20" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-4)">21</div>
+          <div>
+            <div class="q-text">Quais métricas (KPIs) vocês acompanham para medir o sucesso das ações de marketing?</div>
+            <div class="q-hint">Alcance, engajamento, conversões, retorno sobre investimento...</div>
+          </div>
+        </div>
+        <textarea name="q21" placeholder="Sua resposta..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 5 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-5);">
+        <h2><span class="block-num">5</span>Identidade Visual e Sonora</h2>
+        <p>Elementos visuais e de áudio que compõem a identidade da marca.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-5)">22</div>
+          <div>
+            <div class="q-text">Existe um manual de identidade visual? <span class="required-star">*</span></div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q22_yn" value="sim"> ✅ Sim, temos um manual</label>
+          <label class="yn-option"><input type="radio" name="q22_yn" value="informal"> 📝 Temos regras informais</label>
+          <label class="yn-option"><input type="radio" name="q22_yn" value="nao"> ❌ Não temos</label>
+        </div>
+        <textarea name="q22" placeholder="Descreva as cores, fontes e elementos visuais usados pela marca..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-5)">23</div>
+          <div>
+            <div class="q-text">Você consegue disponibilizar o logotipo em alta resolução e referências visuais da marca?</div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q23_yn" value="sim"> ✅ Sim, posso enviar</label>
+          <label class="yn-option"><input type="radio" name="q23_yn" value="nao"> ❌ Não disponível</label>
+        </div>
+        <textarea name="q23" placeholder="Se sim, informe o melhor meio para envio (e-mail, Google Drive, WhatsApp)..." rows="2"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-5)">24</div>
+          <div>
+            <div class="q-text">A marca já usou jingle, spot de rádio ou produção em áudio? Como era o estilo?</div>
+          </div>
+        </div>
+        <textarea name="q24" placeholder="Descreva o estilo de áudio utilizado (tom de voz, ritmo, trilha)..." rows="3"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-5)">25</div>
+          <div>
+            <div class="q-text">Existe algum estilo visual ou referência estética que a empresa prefere ou quer evitar? <span class="required-star">*</span></div>
+            <div class="q-hint">Ex: "gostamos de algo minimalista e clean" ou "não queremos nada muito colorido".</div>
+          </div>
+        </div>
+        <textarea name="q25" placeholder="Preferências e restrições de estilo visual..." rows="3"></textarea>
+      </div>
+    </div>
+
+    <!-- BLOCO 6 -->
+    <div class="section-block">
+      <div class="block-header" style="background: var(--gf-block-6);">
+        <h2><span class="block-num">6</span>Expectativas e Carta de Extensão</h2>
+        <p>Alinhamento final e documentação da parceria acadêmica.</p>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-6)">26</div>
+          <div>
+            <div class="q-text">A empresa teria interesse em ver o resultado final da campanha desenvolvida pelo grupo?</div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q26_yn" value="sim"> ✅ Sim, adoraríamos ver</label>
+          <label class="yn-option"><input type="radio" name="q26_yn" value="talvez"> 🤔 Talvez</label>
+          <label class="yn-option"><input type="radio" name="q26_yn" value="nao"> ❌ Não é necessário</label>
+        </div>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-6)">27</div>
+          <div>
+            <div class="q-text">Haveria disponibilidade para um segundo contato caso precisemos de informações complementares?</div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q27_yn" value="sim"> ✅ Sim, pode entrar em contato</label>
+          <label class="yn-option"><input type="radio" name="q27_yn" value="nao"> ❌ Este formulário é suficiente</label>
+        </div>
+        <textarea name="q27" placeholder="Melhor forma de contato (e-mail, WhatsApp, horário preferido)..." rows="2"></textarea>
+      </div>
+      <div class="question-card">
+        <div class="question-header">
+          <div class="q-num" style="--block-color: var(--gf-block-6)">28</div>
+          <div>
+            <div class="q-text">O responsável pela empresa pode assinar a Carta de Declaração de Extensão? <span class="required-star">*</span></div>
+            <div class="q-hint">Documento acadêmico simples fornecido pelo UNISAL que comprova a parceria. Obrigatório para o projeto.</div>
+          </div>
+        </div>
+        <div class="yesno-row" style="margin-bottom:12px">
+          <label class="yn-option"><input type="radio" name="q28_yn" value="sim"> ✅ Sim, posso assinar</label>
+          <label class="yn-option"><input type="radio" name="q28_yn" value="verificar"> 🔍 Preciso verificar</label>
+          <label class="yn-option"><input type="radio" name="q28_yn" value="nao"> ❌ Não será possível</label>
+        </div>
+        <textarea name="q28" placeholder="Observações sobre a assinatura da carta..." rows="2"></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-card">
+      <button type="submit" class="submit-btn">Enviar respostas →</button>
+      <button type="button" class="clear-btn" onclick="clearForm()">Limpar formulário</button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Respostas enviadas com sucesso!</h2>
+    <p style="margin-top:8px">Muito obrigado pela colaboração. <br>As informações serão utilizadas exclusivamente para o Projeto Integrador 2026 — UNISAL Americana.</p>
+    <button onclick="window.print()" style="margin-top:20px; background:var(--gf-header-bg);color:white;border:none;border-radius:4px;padding:10px 20px;cursor:pointer;font-size:14px;">🖨️ Imprimir / Salvar como PDF</button>
+  </div>
+
+  <div class="footer">
+    Formulário elaborado para fins acadêmicos<br>
+    Projeto Integrador 2026 · Comunicação Social — Publicidade e Propaganda<br>
+    UNISAL Americana · Campus Maria Auxiliadora
+  </div>
+
+</div>
+
+<script>
+  // PROGRESS
+  const allTextareas = document.querySelectorAll('textarea[name^="q"]');
+  const progFill = document.getElementById('prog-fill');
+  const progLabel = document.getElementById('prog-label');
+  const total = 28;
+
+  function updateProgress() {
+    const answered = document.querySelectorAll('textarea[name^="q"]');
+    let count = 0;
+    answered.forEach(ta => { if (ta.value.trim() !== '') count++; });
+    const pct = Math.round((count / total) * 100);
+    progFill.style.width = pct + '%';
+    progLabel.textContent = count + ' de ' + total + ' respondidas';
+  }
+
+  allTextareas.forEach(ta => ta.addEventListener('input', updateProgress));
+
+  // SUBMIT
+  document.getElementById('mainForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const empresa = document.getElementById('empresa').value.trim();
+    const autorizacao = document.querySelector('input[name="autorizacao"]:checked');
+    const q28 = document.querySelector('input[name="q28_yn"]:checked');
+
+    if (!empresa) { alert('Por favor, informe o nome da empresa.'); document.getElementById('empresa').focus(); return; }
+    if (!autorizacao) { alert('Por favor, indique se autoriza o uso do nome da empresa.'); return; }
+
+    document.getElementById('mainForm').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function clearForm() {
+    if (confirm('Tem certeza que deseja limpar todas as respostas?')) {
+      document.getElementById('mainForm').reset();
+      updateProgress();
+    }
+  }
+</script>
+</body>
+</html>
